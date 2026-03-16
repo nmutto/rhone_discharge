@@ -1,0 +1,107 @@
+############################
+# Model architecture setup
+############################
+[model]
+
+# Number of neurons in each hidden layer
+dim_hidden = 1024
+
+# Number of hidden layers in the MLP
+n_layers = 8
+
+# Activation function used in all hidden layers.
+# Must match one of the available activation functions: "ReLU", "LeakyReLU", "Tanh", "Hardtanh", "Sigmoid"
+activation = "LeakyReLU"
+
+
+############################
+# Training hyperparameters
+############################
+[training]
+
+# Maximum number of training epochs
+epochs = 1000
+
+# Number of samples per optimization step
+batch_size = 512
+
+# Learning rate for the optimizer (Adam)
+learning_rate = 0.001
+
+# Early stopping: number of epochs with no improvement before stopping
+patience = 50
+
+# Minimum relative improvement in validation loss to be considered as progress
+min_delta = 0.001
+
+# Loss function used for regression.
+# Must match one of the available loss functions: "MSELoss", "HuberLoss", "L1Loss"
+loss = "HuberLoss"
+
+# Regularization strength (0 disables weight decay)
+weight_decay = 0
+
+
+############################
+# Run configuration
+############################
+[run]
+
+# Random seed for reproducibility
+seed = 2234
+
+# Set the training on GPU (CUDA or Apple Silicon) if available. Fall back on CPU if not.
+gpu = 1
+
+# Fraction of the full dataset to use (1.0 = use all data, 0.1 = 10%, etc.)
+data_fraction = 1
+
+# Fraction of data used for training
+train_split = 0.8
+
+# Fraction of data used for validation.
+# A test set with test_split = 1 - train - valid is created.
+valid_split = 0.1
+
+# Number of hours into the future predicted by the model
+n_hours_prediction = 24
+
+# If 1, load an existing trained model located in the output_folder
+# instead of training from scratch
+read_model = 0
+
+# Input feature selection:
+# Station features correspond to hydrological stations by official ID.
+# Time features encode periodic information.
+
+# Station IDs:
+# - Rhone - Porte du Scex:          2009
+# - Rhone - Geneve, Halle de l'Ile: 2606
+# - Rhone - Chancy, Aux Ripes:      2174
+# - Arve - Geneve, Bout du Monde:   2170
+# - Lac Leman - St-Prex:            2027
+station_features = ["2009", "2606", "2174", "2170", "2027"]
+
+# Time-based featrures
+time_features = ["Hour", "Day", "Month"]
+
+
+############################
+# Input / Output paths
+############################
+[input_output]
+
+# Absolute path to the HDF5 dataset file
+input_data = "/path/to/data.hdf5"
+
+# Folder where all results (models, plots, logs) will be saved
+output_folder = "/path/to/results"
+
+# Base filename for the saved model (without extension)
+model_name = "best_model"
+
+# If 1, existing output folder contents will be overwritten
+overwrite = 1
+
+# Number of random target vs prediction plots to save
+n_check_plots = 100

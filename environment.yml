@@ -1,0 +1,14 @@
+name: torch
+channels:
+  - conda-forge
+  - defaults
+dependencies:
+  - python=3.12
+  - numpy
+  - toml
+  - pytorch
+  - matplotlib
+  - h5py
+  - scikit-learn
+  - tqdm
+  - pypdf
